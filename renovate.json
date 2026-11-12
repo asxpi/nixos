@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>asxpi/renovate"],
+  "description": "Weekly flake.lock refresh: one PR on Monday morning with every input's update; review, then nixos-rebuild switch by hand (nothing here deploys)",
+  "nix": {
+    "enabled": true
+  },
+  "schedule": ["* 0-9 * * 1"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-9 * * 1"],
+    "commitMessageAction": "Update flake inputs"
+  }
+}
