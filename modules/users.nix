@@ -23,7 +23,14 @@
       zed-editor
       # Media
       qbittorrent
-      mpv
+      # Prefer English audio and subtitles (subs shown even with English audio)
+      (mpv.override {
+        extraMakeWrapperArgs = [
+          "--add-flags" "--alang=eng,en,english"
+          "--add-flags" "--slang=eng,en,english"
+          "--add-flags" "--subs-with-matching-audio=yes"
+        ];
+      })
       # Games
       runelite
       # bolt-launcher
