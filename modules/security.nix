@@ -13,6 +13,12 @@
 
   # Linux Audit Framework
   security.auditd.enable = true;
+  # The execve rule is noisy; cap logs at 5 x 400 MiB = 2000 MiB total.
+  security.auditd.settings = {
+    max_log_file = 400; # MiB per file
+    max_log_file_action = "rotate";
+    num_logs = 5; # includes the active audit.log
+  };
   security.audit.enable = true;
   security.audit.rules = [
     "-a exit,always -F arch=b64 -S execve"
