@@ -19,6 +19,9 @@
     # No nixpkgs.follows on purpose: the flake builds against its own pinned
     # nixpkgs so its Cachix binary cache hits (README warns follows breaks it).
     nix-amd-ai.url = "github:noamsto/nix-amd-ai";
+    # Only for the dev-kernel boot entry: the -small channel gets new mainline
+    # RCs days before nixos-unstable. Bump with `nix flake update nixpkgs-kernel`.
+    nixpkgs-kernel.url = "github:NixOS/nixpkgs/nixos-unstable-small";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {
