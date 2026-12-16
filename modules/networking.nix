@@ -12,6 +12,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # WireGuard-only UIs on asxpio-ops: public DNS points at its public IP
+  # (so Let's Encrypt can validate), but Traefik only lets WireGuard in.
+  # Resolve them to the ops WireGuard address so they go through wg0.
+  networking.hosts."10.20.0.10" = [ "gf.asxp.io" "traefik.asxp.io" "admin.asxp.io" ];
+
   # Quectel EM160R-GL WWAN Modem Support
   # FCC unlock for Quectel EM160R-GL (USB ID 1eac:100d)
   # Reuses the EM120R-GL (1eac:1001) script — same AT command across the family.
