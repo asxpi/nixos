@@ -21,6 +21,29 @@
         "url": "https://dev.narayana.im/anotherim/anotherim-desktop.git"
       }
     },
+    "anotherim-js": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797281867,
+        "narHash": "sha256-D6FR7aQkaHzy2hH8KMvanGIg7B5Fytp/p/93DW4qSV4=",
+        "ref": "develop",
+        "rev": "701b96269284e52209d8ff38d0e2f83796a0673e",
+        "revCount": 3814,
+        "submodules": true,
+        "type": "git",
+        "url": "https://dev.another.im/another-im/anotherim-js.git"
+      },
+      "original": {
+        "ref": "develop",
+        "submodules": true,
+        "type": "git",
+        "url": "https://dev.another.im/another-im/anotherim-js.git"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -256,6 +279,7 @@
     "root": {
       "inputs": {
         "anotherim": "anotherim",
+        "anotherim-js": "anotherim-js",
         "lanzaboote": "lanzaboote",
         "nix-amd-ai": "nix-amd-ai",
         "nix-flatpak": "nix-flatpak",

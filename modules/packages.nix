@@ -31,6 +31,7 @@ in
     "obsidian"
     "hyperplay-ext"
     "fastflowlm"   # nix-amd-ai NPU runtime, marked unfree since 2026-10
+    "another-im-tauri"  # requireFile (local AppImage) is marked unfree
   ];
 
   # List packages installed in system profile.
@@ -85,6 +86,7 @@ in
     (inputs.anotherim.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       buildInputs = old.buildInputs ++ [ pkgs.sqlcipher pkgs.curl ];
     }))
+    inputs.anotherim-js.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Gaming
     heroic

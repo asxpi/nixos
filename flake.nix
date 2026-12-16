@@ -15,6 +15,11 @@
       url = "git+https://dev.narayana.im/anotherim/anotherim-desktop.git?ref=dev";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # another.im, the Tauri client: upstream develop.
+    anotherim-js = {
+      url = "git+https://dev.another.im/another-im/anotherim-js.git?ref=develop&submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     # No nixpkgs.follows on purpose: the flake builds against its own pinned
     # nixpkgs so its Cachix binary cache hits (README warns follows breaks it).

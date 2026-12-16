@@ -26,6 +26,8 @@
     ./modules/xfce-x11-test.nix
     ./modules/dev-kernel.nix
     ./modules/projects-bind.nix
+    ./modules/anotherim-appimage.nix
+    ./modules/anotherim-tui.nix
     # ./modules/hostel-wifi.nix  # disabled 2026-05-08 — re-enable when needed
   ];
 
