@@ -34,6 +34,12 @@ in
     "another-im-tauri"  # requireFile (local AppImage) is marked unfree
   ];
 
+  # git-lfs for repos that store logs/screenshots in LFS (anotherim interop).
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
+
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
     # Core utilities
@@ -57,6 +63,8 @@ in
     eza         # better ls (exa replacement)
     duf         # better df
     jq          # JSON processor
+    wl-clipboard # wl-paste: Claude Code reads Ctrl+V images through it
+    sox         # rec: Claude Code /voice records through it
 
     # Hardware & system info
     sbctl
@@ -82,6 +90,7 @@ in
     # Desktop / GUI Apps
     gnome-tweaks
     obs-studio
+    ghostty
     # sqlcipher (since v0.5.120) and curl: missing from upstream flake's buildInputs
     (inputs.anotherim.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       buildInputs = old.buildInputs ++ [ pkgs.sqlcipher pkgs.curl ];
@@ -130,6 +139,7 @@ in
     gh
     forgejo-cli     # fj, for Forgejo (dev.narayana.im, dev.another.im)
     pkgsPrev.aider-chat  # AI pair programming CLI (OpenRouter via ~/.local/bin/aider)
+    codex           # OpenAI Codex CLI
 
     # WWAN modem tools
     libmbim
