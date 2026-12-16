@@ -90,6 +90,8 @@
     oci-containers.backend = "podman";
     # Rootless images and build caches on the data disk, not the root fs
     containers.storage.settings.storage.rootless_storage_path = "/mnt/data/containers/$USER";
+    # Resolve short image names (postgres:17); the Podman 6 module has no default
+    containers.registries.settings.unqualified-search-registries = [ "docker.io" ];
   };
 
   virtualisation.docker.enable = lib.mkForce false;
