@@ -29,7 +29,7 @@
     description = "Xray Proxy";
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
+    # Off by default (2026-11-27): started on demand by sing-box
     serviceConfig = {
       ExecStart = "${pkgs.xray}/bin/xray run -config %d/config.json";
       LoadCredential = [ "config.json:${config.sops.secrets."xray-config.json".path}" ];
@@ -130,6 +130,8 @@
 
   # Off by default: start on demand with `systemctl start sing-box`
   systemd.services.sing-box.wantedBy = lib.mkForce [ ];
+  systemd.services.sing-box.requires = [ "xray.service" ];
+  systemd.services.sing-box.after = [ "xray.service" ];
 
   # Firefox dev edition
   programs.firefox = {
