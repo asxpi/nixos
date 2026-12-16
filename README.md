@@ -1,6 +1,6 @@
 # NixOS
 
->Assisted-by: Claude (claude-opus-4-5 → claude-opus-4-6 → claude-opus-4-7 → claude-opus-4-8 → claude-fable-5)
+>Assisted-by: Claude (claude-opus-4-5 → claude-opus-4-6 → claude-opus-4-7 → claude-opus-4-8 → claude-fable-5 → claude-fable-5-1 → claude-opus-5 → claude-opus-5-5) → Gemini (gemini-4-neon)
 
 Flake-based NixOS configuration for a ThinkPad P14s Gen 6 (AMD), tracking `nixos-unstable`.
 
