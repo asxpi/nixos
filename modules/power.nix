@@ -9,7 +9,12 @@
 
   # Allow manual fan control via /proc/acpi/ibm/fan (level 0-7, auto,
   # full-speed). Firmware stays in charge while level is "auto".
-  boot.extraModprobeConfig = "options thinkpad_acpi fan_control=1";
+  # Disable btusb autosuspend: MediaTek MT7925 BT (0e8d:e025) wedges on USB
+  # autosuspend (error -110 / -62, unable to enumerate until cold power-off).
+  boot.extraModprobeConfig = ''
+    options thinkpad_acpi fan_control=1
+    options btusb enable_autosuspend=0
+  '';
 
   # Hibernate disabled: the disk swapfile was removed (it was the resume
   # target). To restore: re-add swapDevices, boot.resumeDevice,
@@ -41,8 +46,12 @@
   # Stop USB devices (e.g. Aerox 3 WL receiver) from waking the machine
   # from s2idle. Only usb_device nodes have power/wakeup; matching on the
   # devtype avoids "Invalid operator for ATTRS" on udev verification.
+  # Also keep MediaTek MT7925 BT (0e8d:e025) and its parent internal hub
+  # (05e3:0610) out of USB autosuspend so BT doesn't drop off the bus.
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{power/wakeup}="disabled"
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0e8d", ATTR{idProduct}=="e025", ATTR{power/control}="on"
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="05e3", ATTR{idProduct}=="0610", ATTR{power/control}="on"
   '';
 
   # CPU frequency scaling
@@ -59,6 +68,12 @@
   # (= the user picked it from the panel), restore that one instead of the
   # NixOS stub. This way the chosen profile survives nixos-rebuild switch.
   services.tlp.enable = true;
+  # Applied across all ~/.tlp/*.conf profiles (TLP reads /etc/tlp.d/*.conf
+  # before /etc/tlp.conf, and none of the user profiles override these).
+  environment.etc."tlp.d/99-mt7925-bt.conf".text = ''
+    USB_EXCLUDE_BTUSB=1
+    USB_DENYLIST="0e8d:e025 05e3:0610"
+  '';
   system.activationScripts.tlpWritable = lib.stringAfter [ "etc" ] ''
     profilesDir=/home/asxpi/.tlp
     target=/etc/tlp.conf
