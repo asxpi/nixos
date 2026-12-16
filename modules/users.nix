@@ -1,6 +1,23 @@
 # User accounts configuration
 { config, pkgs, lib, ... }:
 
+let
+  # Pin discord-ptb to 1.0.225 (1.0.226 removed the legacy module loader,
+  # breaking nixpkgs' discord-stage-modules with Cannot find module 'discord_desktop_core').
+  pkgsDiscord = import (builtins.fetchTree {
+    type = "github";
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "0bb2eedc20e4739f29e8045034f2828ad7054f8f";
+    narHash = "sha256-fiPJ88izTVucjeo2EQ3jk4aWmLg03I1D4vxnX2QjEgE=";
+  }) {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+      "discord-ptb"
+      "discord-ptb-unwrapped"
+    ];
+  };
+in
 {
   # Enable passwordless sudo for wheel group
   security.sudo.wheelNeedsPassword = false;
@@ -18,7 +35,7 @@
       # Music
       tidal-hifi
       # Discord
-      discord-ptb
+      pkgsDiscord.discord-ptb
       # Code
       zed-editor
       # Media
